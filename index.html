@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promoção Exclusiva | You RH + Pix Mídia - Leve Mais, Pague Menos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #EC4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .gift-float {
+            animation: giftFloat 3s ease-in-out infinite;
+        }
+        
+        @keyframes giftFloat {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+        
+        .pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(236, 72, 153, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); }
+        }
+        
+        .shine {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .shine::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                rgba(255,255,255,0) 0%,
+                rgba(255,255,255,0.3) 50%,
+                rgba(255,255,255,0) 100%
+            );
+            transform: rotate(30deg);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(30deg); }
+            100% { transform: translateX(100%) rotate(30deg); }
+        }
+        
+        .slide-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .slide-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+        
+        .blob {
+            position: absolute;
+            filter: blur(60px);
+            opacity: 0.3;
+            animation: blob 7s infinite;
+        }
+        
+        @keyframes blob {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+        
+        .input-focus:focus {
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+            border-color: #4F46E5;
+        }
+        
+        .badge-gift {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.4);
+        }
+        
+        .price-tag {
+            position: relative;
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+        }
+        
+        .countdown-box {
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .product-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f3f4f6 100%);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            border-color: #4F46E5;
+            transform: translateY(-5px);
+        }
+        
+        .bonus-card {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 2px dashed #f59e0b;
+        }
+        
+        .arrow-connector {
+            position: relative;
+        }
+        
+        .arrow-connector::after {
+            content: '→';
+            position: absolute;
+            right: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: #4F46E5;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .arrow-connector::after {
+                content: '↓';
+                right: 50%;
+                top: 100%;
+                transform: translateX(50%);
+            }
+        }
+
+        .radio-selected {
+            border-color: #4F46E5 !important;
+            background-color: #eef2ff !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 overflow-x-hidden">
+
+    <!-- Urgency Bar -->
+    <div class="bg-gradient-to-r from-red-600 via-red-500 to-pink-600 text-white py-3 px-4 text-center relative overflow-hidden shine">
+        <div class="flex items-center justify-center gap-2 flex-wrap">
+            <i data-lucide="flame" class="w-5 h-5 animate-pulse"></i>
+            <span class="font-bold">🔥 OFERTA POR TEMPO LIMITADO:</span>
+            <span class="hidden sm:inline">Condições especiais de lançamento válidas até</span>
+            <div class="flex items-center gap-2 bg-white/20 px-3 py-1 rounded-lg backdrop-blur-sm">
+                <i data-lucide="clock" class="w-4 h-4"></i>
+                <span class="font-mono font-bold" id="countdown">05:23:45:12</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 bg-white/95 backdrop-blur-md shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-6">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
+                            <i data-lucide="monitor" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <span class="text-lg font-bold text-gray-900">Pix<span class="text-indigo-600">Mídia</span></span>
+                    </div>
+                    <div class="text-gray-300">+</div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center">
+                            <i data-lucide="users" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <span class="text-lg font-bold text-gray-900">You<span class="text-green-500">RH</span></span>
+                    </div>
+                </div>
+                <button onclick="scrollToForm()" class="bg-indigo-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-indigo-700 transition-all text-sm">
+                    Garantir Oferta
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section - FOCO TOTAL NA OFERTA -->
+    <section class="relative min-h-screen flex items-center pt-32 pb-20 overflow-hidden hero-gradient">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.05%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]"></div>
+        <div class="blob bg-purple-500 w-96 h-96 rounded-full top-0 right-0"></div>
+        <div class="blob bg-pink-500 w-96 h-96 rounded-full bottom-0 left-0 animation-delay-2000"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left: Value Proposition -->
+                <div class="text-center lg:text-left slide-in">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white mb-6">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-yellow-400"></i>
+                        <span class="text-sm font-medium">Parceria Exclusiva 2026</span>
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6">
+                        Contrate 1 e Leve 2
+                        <span class="block text-2xl md:text-4xl mt-4 text-indigo-200 font-medium">
+                            Comunicação Interna <span class="text-yellow-400 font-bold">GRÁTIS</span>
+                        </span>
+                    </h1>
+                    
+                    <p class="text-xl text-indigo-100 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Na compra de qualquer produto <strong class="text-white">YouRH</strong> ou <strong class="text-white">Pix Mídia</strong>, ganhe o módulo de <strong class="text-yellow-400">Comunicação Interna</strong> integralmente bonificado.
+                    </p>
+
+                    <!-- Value Cards -->
+                    <div class="grid sm:grid-cols-2 gap-4 mb-8">
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/20 p-4 rounded-xl flex items-center gap-3">
+                            <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="gift" class="w-6 h-6 text-white"></i>
+                            </div>
+                            <div class="text-left">
+                                <div class="text-white font-bold">YouComunica</div>
+                                <div class="text-indigo-200 text-sm">Grátis na compra de qualquer módulo YouRH</div>
+                            </div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/20 p-4 rounded-xl flex items-center gap-3">
+                            <div class="w-12 h-12 bg-indigo-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="smartphone" class="w-6 h-6 text-white"></i>
+                            </div>
+                            <div class="text-left">
+                                <div class="text-white font-bold">iMídiaApp</div>
+                                <div class="text-indigo-200 text-sm">Grátis com 5+ licenças ou iMídiaTV</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="scrollToForm()" class="group bg-gradient-to-r from-yellow-400 to-orange-500 text-gray-900 px-8 py-4 rounded-full font-bold text-lg hover:shadow-2xl hover:scale-105 transition-all flex items-center justify-center gap-2 mx-auto lg:mx-0 pulse-ring">
+                        <i data-lucide="zap" class="w-5 h-5"></i>
+                        Quero Aproveitar a Oferta
+                        <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+
+                    <div class="mt-6 flex items-center justify-center lg:justify-start gap-4 text-sm text-indigo-200">
+                        <div class="flex items-center gap-1">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i>
+                            <span>Sem taxa de setup</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i>
+                            <span>Implementação 48h</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Offer Visualization -->
+                <div class="relative slide-in stagger-2">
+                    <div class="relative">
+                        <!-- Main Offer Card -->
+                        <div class="bg-white rounded-3xl p-8 shadow-2xl relative z-10 gift-float">
+                            <div class="absolute -top-4 -right-4 bg-red-500 text-white px-4 py-2 rounded-full font-bold text-sm transform rotate-12 shadow-lg">
+                                OFERTA IMPERDÍVEL
+                            </div>
+                            
+                            <div class="text-center mb-6">
+                                <div class="inline-flex items-center gap-2 px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold mb-4">
+                                    <i data-lucide="package" class="w-3 h-3"></i>
+                                    KIT PROMOCIONAL
+                                </div>
+                                <h3 class="text-2xl font-bold text-gray-900">O que você leva hoje:</h3>
+                            </div>
+
+                            <div class="space-y-4">
+                                <!-- YouRH Offer -->
+                                <div class="bg-gray-50 p-4 rounded-xl border-2 border-gray-200 relative">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="users" class="w-5 h-5 text-green-600"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-gray-900">YouRH - Escolha 1:</div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-2 ml-2">
+                                        <div class="flex items-center gap-2 text-sm text-gray-700">
+                                            <i data-lucide="check" class="w-4 h-4 text-green-500"></i>
+                                            <span>YouEduca <span class="text-xs text-gray-400">(Univ. Corporativa)</span></span>
+                                        </div>
+                                        <div class="flex items-center gap-2 text-sm text-gray-700">
+                                            <i data-lucide="check" class="w-4 h-4 text-green-500"></i>
+                                            <span>YouPerforma <span class="text-xs text-gray-400">(Avaliação)</span></span>
+                                        </div>
+                                        <div class="flex items-center gap-2 text-sm text-gray-700">
+                                            <i data-lucide="check" class="w-4 h-4 text-green-500"></i>
+                                            <span>YouRecruta <span class="text-xs text-gray-400">(R&S)</span></span>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Bonus -->
+                                    <div class="mt-3 bg-gradient-to-r from-yellow-100 to-orange-100 border-2 border-yellow-400 border-dashed p-3 rounded-lg relative">
+                                        <div class="absolute -top-3 left-4 bg-yellow-400 text-xs font-bold px-2 py-1 rounded text-gray-900 flex items-center gap-1">
+                                            <i data-lucide="gift" class="w-3 h-3"></i>
+                                            BÔNUS
+                                        </div>
+                                        <div class="flex items-center gap-2 mt-2">
+                                            <i data-lucide="message-circle" class="w-5 h-5 text-orange-600"></i>
+                                            <span class="font-bold text-gray-900">YouComunica</span>
+                                            <span class="text-xs bg-green-500 text-white px-2 py-0.5 rounded-full font-bold">R$ 2.000/mês GRÁTIS</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-center">
+                                    <div class="bg-gray-200 h-px w-full relative">
+                                        <span class="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white px-4 text-gray-400 font-medium">OU</span>
+                                    </div>
+                                </div>
+
+                                <!-- Pix Midia Offer -->
+                                <div class="bg-gray-50 p-4 rounded-xl border-2 border-gray-200 relative">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="monitor" class="w-5 h-5 text-indigo-600"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-gray-900">Pix Mídia - Escolha 1:</div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-2 ml-2">
+                                        <div class="flex items-center gap-2 text-sm text-gray-700">
+                                            <i data-lucide="check" class="w-4 h-4 text-indigo-500"></i>
+                                            <span>Software TV Corporativa <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full">5+ licenças</span></span>
+                                        </div>
+                                        <div class="flex items-center gap-2 text-sm text-gray-700">
+                                            <i data-lucide="check" class="w-4 h-4 text-indigo-500"></i>
+                                            <span>iMídiaTV <span class="text-xs text-gray-400">(Solução completa)</span></span>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Bonus -->
+                                    <div class="mt-3 bg-gradient-to-r from-indigo-100 to-purple-100 border-2 border-indigo-400 border-dashed p-3 rounded-lg relative">
+                                        <div class="absolute -top-3 left-4 bg-indigo-500 text-xs font-bold px-2 py-1 rounded text-white flex items-center gap-1">
+                                            <i data-lucide="gift" class="w-3 h-3"></i>
+                                            BÔNUS
+                                        </div>
+                                        <div class="flex items-center gap-2 mt-2">
+                                            <i data-lucide="smartphone" class="w-5 h-5 text-indigo-600"></i>
+                                            <span class="font-bold text-gray-900">iMídiaApp</span>
+                                            <span class="text-xs bg-green-500 text-white px-2 py-0.5 rounded-full font-bold">R$ 1.500/mês GRÁTIS</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 pt-6 border-t border-gray-200">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm text-gray-500">Valor dos bônus:</span>
+                                    <span class="text-lg font-bold text-gray-900">R$ 2.000 - 3.500/mês</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-500">Você paga:</span>
+                                    <span class="text-2xl font-bold text-green-600">APENAS O PRODUTO</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Decorative Elements -->
+                        <div class="absolute -top-6 -left-6 w-24 h-24 bg-yellow-400 rounded-full opacity-20 animate-pulse"></div>
+                        <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-indigo-400 rounded-full opacity-20 animate-pulse delay-1000"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Offer Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 slide-in">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-green-100 text-green-700 rounded-full text-sm font-bold mb-4">
+                    <i data-lucide="info" class="w-4 h-4"></i>
+                    <span>Como funciona a promoção</span>
+                </div>
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Escolha sua oferta</h2>
+                <p class="text-xl text-gray-600">Contrate qualquer produto e leve o módulo de comunicação <strong class="text-indigo-600">integralmente grátis</strong></p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- YouRH Offer Detail -->
+                <div class="slide-in stagger-1">
+                    <div class="bg-white border-2 border-gray-200 rounded-3xl p-8 hover:border-green-500 transition-all card-hover relative overflow-hidden h-full flex flex-col">
+                        <div class="absolute top-0 right-0 bg-green-500 text-white px-4 py-2 rounded-bl-2xl font-bold text-sm">
+                            YouRH
+                        </div>
+                        
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center">
+                                <i data-lucide="users" class="w-8 h-8 text-green-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900">Condição YouRH</h3>
+                                <p class="text-gray-500">Válida para todos os produtos</p>
+                            </div>
+                        </div>
+
+                        <div class="flex-grow">
+                            <p class="text-gray-700 mb-6 font-medium">Na compra de qualquer um destes produtos:</p>
+                            
+                            <div class="space-y-3 mb-8">
+                                <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-xl border border-gray-100">
+                                    <div class="w-10 h-10 bg-white rounded-lg shadow-sm flex items-center justify-center">
+                                        <i data-lucide="graduation-cap" class="w-5 h-5 text-green-600"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="font-semibold text-gray-900">YouEduca</div>
+                                        <div class="text-sm text-gray-500">Universidade Corporativa completa</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-xl border border-gray-100">
+                                    <div class="w-10 h-10 bg-white rounded-lg shadow-sm flex items-center justify-center">
+                                        <i data-lucide="trending-up" class="w-5 h-5 text-green-600"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="font-semibold text-gray-900">YouPerforma</div>
+                                        <div class="text-sm text-gray-500">Avaliação de Desempenho 360º</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-xl border border-gray-100">
+                                    <div class="w-10 h-10 bg-white rounded-lg shadow-sm flex items-center justify-center">
+                                        <i data-lucide="user-plus" class="w-5 h-5 text-green-600"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="font-semibold text-gray-900">YouRecruta</div>
+                                        <div class="text-sm text-gray-500">Recrutamento e Seleção</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-gradient-to-r from-yellow-50 to-orange-50 border-2 border-yellow-400 border-dashed rounded-2xl p-6 relative">
+                                <div class="absolute -top-3 left-6">
+                                    <span class="bg-yellow-400 text-gray-900 text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+                                        <i data-lucide="gift" class="w-3 h-3"></i>
+                                        VOCÊ GANHA
+                                    </span>
+                                </div>
+                                <div class="flex items-center gap-4 mt-2">
+                                    <div class="w-14 h-14 bg-white rounded-xl shadow-md flex items-center justify-center">
+                                        <i data-lucide="message-circle" class="w-7 h-7 text-orange-500"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-gray-900 text-lg">YouComunica</div>
+                                        <div class="text-sm text-gray-600">Módulo de Comunicação Interna</div>
+                                        <div class="text-green-600 font-bold text-sm mt-1">Valor: R$ 2.000/mês → GRÁTIS</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="scrollToForm()" class="w-full mt-6 bg-green-600 text-white py-4 rounded-xl font-bold hover:bg-green-700 transition-all flex items-center justify-center gap-2">
+                            Quero esta oferta
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pix Midia Offer Detail -->
+                <div class="slide-in stagger-2">
+                    <div class="bg-white border-2 border-gray-200 rounded-3xl p-8 hover:border-indigo-500 transition-all card-hover relative overflow-hidden h-full flex flex-col">
+                        <div class="absolute top-0 right-0 bg-indigo-600 text-white px-4 py-2 rounded-bl-2xl font-bold text-sm">
+                            Pix Mídia
+                        </div>
+                        
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center">
+                                <i data-lucide="monitor" class="w-8 h-8 text-indigo-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900">Condição Pix Mídia</h3>
+                                <p class="text-gray-500">Duas opções de contratação</p>
+                            </div>
+                        </div>
+
+                        <div class="flex-grow">
+                            <p class="text-gray-700 mb-6 font-medium">Na contratação de qualquer uma destas opções:</p>
+                            
+                            <div class="space-y-3 mb-8">
+                                <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-xl border border-gray-100">
+                                    <div class="w-10 h-10 bg-white rounded-lg shadow-sm flex items-center justify-center">
+                                        <i data-lucide="tv" class="w-5 h-5 text-indigo-600"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="font-semibold text-gray-900">Software TV Corporativa</div>
+                                        <div class="text-sm text-gray-500">Mínimo de 5 licenças</div>
+                                    </div>
+                                    <div class="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full font-bold">5+</div>
+                                </div>
+                                
+                                <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-xl border border-gray-100">
+                                    <div class="w-10 h-10 bg-white rounded-lg shadow-sm flex items-center justify-center">
+                                        <i data-lucide="cast" class="w-5 h-5 text-indigo-600"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="font-semibold text-gray-900">iMídiaTV</div>
+                                        <div class="text-sm text-gray-500">Solução completa de sinalização digital</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-gradient-to-r from-indigo-50 to-purple-50 border-2 border-indigo-400 border-dashed rounded-2xl p-6 relative">
+                                <div class="absolute -top-3 left-6">
+                                    <span class="bg-indigo-500 text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+                                        <i data-lucide="gift" class="w-3 h-3"></i>
+                                        VOCÊ GANHA
+                                    </span>
+                                </div>
+                                <div class="flex items-center gap-4 mt-2">
+                                    <div class="w-14 h-14 bg-white rounded-xl shadow-md flex items-center justify-center">
+                                        <i data-lucide="smartphone" class="w-7 h-7 text-indigo-600"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-gray-900 text-lg">iMídiaApp</div>
+                                        <div class="text-sm text-gray-600">Aplicativo de Comunicação</div>
+                                        <div class="text-green-600 font-bold text-sm mt-1">Valor: R$ 1.500/mês → GRÁTIS</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="scrollToForm()" class="w-full mt-6 bg-indigo-600 text-white py-4 rounded-xl font-bold hover:bg-indigo-700 transition-all flex items-center justify-center gap-2">
+                            Quero esta oferta
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Combo CTA -->
+            <div class="mt-12 text-center slide-in">
+                <div class="inline-flex flex-col sm:flex-row items-center gap-4 bg-gradient-to-r from-gray-900 to-indigo-900 text-white px-8 py-6 rounded-2xl shadow-2xl">
+                    <div class="text-left">
+                        <div class="text-sm text-gray-300 mb-1">Ainda melhor:</div>
+                        <div class="text-xl font-bold">Combine ambas as ofertas!</div>
+                        <div class="text-sm text-indigo-300 mt-1">Economia total de R$ 3.500/mês em bônus</div>
+                    </div>
+                    <div class="hidden sm:block h-12 w-px bg-white/20"></div>
+                    <button onclick="scrollToForm()" class="bg-yellow-400 text-gray-900 px-6 py-3 rounded-xl font-bold hover:bg-yellow-300 transition-all flex items-center gap-2 whitespace-nowrap">
+                        Quero o Combo
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section - CORRIGIDO -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 slide-in border-2 border-indigo-100">
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-100 text-indigo-700 rounded-full text-sm font-bold mb-4">
+                        <i data-lucide="calculator" class="w-4 h-4"></i>
+                        <span>Simulador de Economia</span>
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Calcule sua economia mensal</h2>
+                    <p class="text-gray-600">Veja quanto você economiza com a comunicação interna bonificada</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-3">Selecione o produto desejado:</label>
+                        <select id="productSelect" class="w-full px-4 py-4 rounded-xl border-2 border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all text-gray-700 bg-white cursor-pointer" onchange="calculateSavings()">
+                            <option value="">-- Escolha uma opção --</option>
+                            <option value="youeduca">YouEduca + YouComunica (R$ 2.000/mês grátis)</option>
+                            <option value="youperforma">YouPerforma + YouComunica (R$ 2.000/mês grátis)</option>
+                            <option value="yourecruta">YouRecruta + YouComunica (R$ 2.000/mês grátis)</option>
+                            <option value="pix5">Pix Mídia (5 licenças) + iMídiaApp (R$ 1.500/mês grátis)</option>
+                            <option value="piximidia">iMídiaTV + iMídiaApp (R$ 1.500/mês grátis)</option>
+                            <option value="combo">COMBO: YouRH + Pix Mídia (R$ 3.500/mês grátis)</option>
+                        </select>
+
+                        <div class="mt-6 space-y-4">
+                            <div class="flex justify-between items-center p-4 bg-gray-50 rounded-xl border border-gray-100">
+                                <span class="text-gray-600 font-medium">Investimento mensal:</span>
+                                <span class="text-xl font-bold text-gray-900" id="yourPrice">R$ 0,00</span>
+                            </div>
+                            
+                            <div class="flex justify-between items-center p-4 bg-red-50 rounded-xl border border-red-100">
+                                <span class="text-red-700 font-medium">Valor dos bônus:</span>
+                                <span class="text-xl font-bold text-red-600 line-through" id="normalPrice">R$ 0,00</span>
+                            </div>
+                            
+                            <div class="flex justify-between items-center p-4 bg-green-50 rounded-xl border-2 border-green-200">
+                                <span class="text-green-800 font-bold">Sua economia:</span>
+                                <span class="text-3xl font-bold text-green-600" id="savings">R$ 0,00</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 p-4 bg-indigo-50 rounded-xl border border-indigo-100">
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="info" class="w-5 h-5 text-indigo-600 flex-shrink-0 mt-0.5"></i>
+                                <p class="text-sm text-indigo-800">
+                                    <strong>Economia anual:</strong> <span id="yearlySavings" class="font-bold text-lg">R$ 0,00</span><br>
+                                    Esse é o valor que você deixa de pagar por ter a comunicação interna bonificada.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center justify-center">
+                        <div class="relative w-48 h-48 mb-6">
+                            <!-- Background Circle -->
+                            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                                <path class="text-gray-200" 
+                                      d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" 
+                                      fill="none" 
+                                      stroke="currentColor" 
+                                      stroke-width="3" />
+                                <!-- Progress Circle -->
+                                <path id="circleProgress" 
+                                      class="text-green-500 transition-all duration-1000 ease-out" 
+                                      stroke-dasharray="0, 100" 
+                                      d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" 
+                                      fill="none" 
+                                      stroke="currentColor" 
+                                      stroke-width="3" 
+                                      stroke-linecap="round" />
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span class="text-4xl font-bold text-gray-900" id="discountPercent">0%</span>
+                                <span class="text-sm text-gray-500 font-medium">de bônus</span>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="inline-flex items-center gap-2 px-4 py-2 bg-green-100 text-green-700 rounded-full text-sm font-bold mb-2">
+                                <i data-lucide="check-circle" class="w-4 h-4"></i>
+                                <span>Economia garantida</span>
+                            </div>
+                            <p class="text-sm text-gray-500 max-w-xs">O valor do bônus é 100% gratuito durante toda a vigência do contrato</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 slide-in">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Por que aproveitar agora?</h2>
+                <p class="text-gray-600">Condições especiais por tempo limitado</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="slide-in stagger-1 text-center p-6">
+                    <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="piggy-bank" class="w-8 h-8 text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Economia Real</h3>
+                    <p class="text-gray-600">De R$ 1.500 a R$ 3.500 por mês em produtos bonificados, dependendo da sua escolha.</p>
+                </div>
+
+                <div class="slide-in stagger-2 text-center p-6">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="zap" class="w-8 h-8 text-indigo-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Implementação Rápida</h3>
+                    <p class="text-gray-600">Setup em até 48 horas. Você começa a usar imediatamente sem complicação.</p>
+                </div>
+
+                <div class="slide-in stagger-3 text-center p-6">
+                    <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="shield-check" class="w-8 h-8 text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Garantia de 30 Dias</h3>
+                    <p class="text-gray-600">Não gostou? Cancelamos e devolvemos seu dinheiro. Sem perguntas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="py-24 bg-gray-50" id="formulario">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-5 gap-12">
+                <!-- Left Info -->
+                <div class="lg:col-span-2 slide-in">
+                    <div class="sticky top-24">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 bg-red-100 text-red-700 rounded-full text-sm font-bold mb-6 animate-pulse">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                            <span>Vagas limitadas para promoção</span>
+                        </div>
+                        
+                        <h2 class="text-4xl font-bold text-gray-900 mb-6">
+                            Garanta sua oferta agora
+                        </h2>
+                        
+                        <p class="text-lg text-gray-600 mb-8">
+                            Preencha o formulário e nosso time entrará em contato em até <strong>2 horas úteis</strong> com sua proposta personalizada.
+                        </p>
+
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="check-circle" class="w-6 h-6 text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Proposta em 2h</h4>
+                                    <p class="text-gray-600 text-sm">Resposta rápida do nosso time comercial</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="calendar" class="w-6 h-6 text-indigo-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Implementação em 48h</h4>
+                                    <p class="text-gray-600 text-sm">Setup rápido para você começar a usar</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="shield-check" class="w-6 h-6 text-yellow-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Garantia de 30 dias</h4>
+                                    <p class="text-gray-600 text-sm">Dinheiro de volta se não gostar</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-900 rounded-2xl p-6 text-white">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                                    <i data-lucide="phone" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400 text-sm">Prefere conversar?</p>
+                                    <p class="font-bold text-xl">(11) 4000-1234</p>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-400">Atendimento: Seg-Sex, 9h às 18h</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="lg:col-span-3 slide-in stagger-2">
+                    <div class="bg-white border-2 border-gray-200 rounded-3xl p-8 md:p-10 shadow-xl">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Solicitar proposta</h3>
+                        <p class="text-gray-500 mb-8">Preencha seus dados para receber a oferta personalizada</p>
+                        
+                        <form id="leadForm" class="space-y-5" onsubmit="handleSubmit(event)">
+                            <div class="grid md:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Nome completo *</label>
+                                    <input type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-200 input-focus transition-all outline-none" placeholder="Seu nome">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">E-mail corporativo *</label>
+                                    <input type="email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 input-focus transition-all outline-none" placeholder="seu@empresa.com">
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">WhatsApp *</label>
+                                    <div class="flex">
+                                        <span class="px-3 py-3 bg-gray-100 border border-r-0 border-gray-200 rounded-l-xl text-gray-600 text-sm flex items-center gap-1">
+                                            <img src="https://flagcdn.com/w20/br.png" alt="BR" class="w-5">
+                                            +55
+                                        </span>
+                                        <input type="tel" required class="flex-1 px-4 py-3 rounded-r-xl border border-gray-200 input-focus transition-all outline-none" placeholder="(11) 99999-9999">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Cargo *</label>
+                                    <input type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-200 input-focus transition-all outline-none" placeholder="Ex: Diretor de RH">
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Empresa *</label>
+                                    <input type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-200 input-focus transition-all outline-none" placeholder="Nome da empresa">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Número de funcionários *</label>
+                                    <select required class="w-full px-4 py-3 rounded-xl border border-gray-200 input-focus transition-all outline-none bg-white">
+                                        <option value="">Selecione...</option>
+                                        <option value="1-50">1-50</option>
+                                        <option value="51-200">51-200</option>
+                                        <option value="201-500">201-500</option>
+                                        <option value="501-1000">501-1000</option>
+                                        <option value="1000+">Mais de 1000</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-3">Qual oferta te interessa? *</label>
+                                <div class="grid md:grid-cols-2 gap-3">
+                                    <label class="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-green-500 transition-all has-[:checked]:border-green-500 has-[:checked]:bg-green-50">
+                                        <input type="radio" name="offer" value="yourh" class="w-5 h-5 text-green-600" required onchange="highlightOffer(this)">
+                                        <div>
+                                            <div class="font-semibold text-gray-900">YouRH + YouComunica</div>
+                                            <div class="text-xs text-gray-500">Gestão de pessoas</div>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-indigo-500 transition-all has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50">
+                                        <input type="radio" name="offer" value="pix" class="w-5 h-5 text-indigo-600" onchange="highlightOffer(this)">
+                                        <div>
+                                            <div class="font-semibold text-gray-900">Pix Mídia + App</div>
+                                            <div class="text-xs text-gray-500">Comunicação visual</div>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-yellow-500 transition-all has-[:checked]:border-yellow-500 has-[:checked]:bg-yellow-50 md:col-span-2">
+                                        <input type="radio" name="offer" value="combo" class="w-5 h-5 text-yellow-600" onchange="highlightOffer(this)">
+                                        <div>
+                                            <div class="font-semibold text-gray-900">Combo Completo (Ambas as ofertas)</div>
+                                            <div class="text-xs text-gray-500">Máxima economia de R$ 3.500/mês</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-3">
+                                <input type="checkbox" required id="privacy" class="mt-1 w-5 h-5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                                <label for="privacy" class="text-sm text-gray-600">
+                                    Concordo em receber comunicações sobre esta oferta e aceito a <a href="#" class="text-indigo-600 hover:underline">Política de Privacidade</a> *
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-4 rounded-xl font-bold text-lg hover:shadow-xl hover:scale-[1.02] transition-all flex items-center justify-center gap-2 group">
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                                <span>Quero receber minha proposta</span>
+                                <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                            </button>
+                            
+                            <div class="flex items-center justify-center gap-4 text-sm text-gray-500 pt-4 border-t border-gray-100">
+                                <div class="flex items-center gap-1">
+                                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                    <span>Dados seguros</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <i data-lucide="lock" class="w-4 h-4"></i>
+                                    <span>SSL criptografado</span>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex items-center gap-8">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl font-bold">Pix<span class="text-indigo-400">Mídia</span></span>
+                    </div>
+                    <div class="text-slate-600 text-2xl">+</div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl font-bold">You<span class="text-green-400">RH</span></span>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition-colors">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition-colors">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition-colors">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 mt-8 pt-8 text-center text-slate-400 text-sm">
+                <p>&copy; 2026 You RH + Pix Mídia. Todos os direitos reservados. Oferta válida por tempo limitado.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full text-center transform scale-95 opacity-0 transition-all duration-300" id="success-content">
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i data-lucide="check-circle" class="w-10 h-10 text-green-500"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Proposta solicitada!</h3>
+            <p class="text-gray-600 mb-6">Nosso time entrará em contato em até <strong>2 horas úteis</strong> com sua oferta personalizada.</p>
+            <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4 mb-6">
+                <p class="text-sm text-yellow-800 font-medium">💡 Fique de olho no seu WhatsApp!</p>
+            </div>
+            <button onclick="closeSuccessModal()" class="w-full bg-indigo-600 text-white py-3 rounded-xl font-bold hover:bg-indigo-700 transition-colors">
+                Entendi
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Countdown Timer
+        function updateCountdown() {
+            // Set date to 5 days from now
+            const endDate = new Date();
+            endDate.setDate(endDate.getDate() + 5);
+            
+            const timer = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = endDate - now;
+                
+                if (distance < 0) {
+                    clearInterval(timer);
+                    document.getElementById('countdown').textContent = "EXPIRADO";
+                    return;
+                }
+                
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById('countdown').textContent = 
+                    `${String(days).padStart(2, '0')}:${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }, 1000);
+        }
+        updateCountdown();
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.slide-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll
+        function scrollToForm() {
+            document.getElementById('formulario').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Calculator - CORRIGIDO
+        const prices = {
+            youeduca: { your: 4000, bonus: 2000, percent: 33, name: "YouEduca + YouComunica" },
+            youperforma: { your: 3500, bonus: 2000, percent: 36, name: "YouPerforma + YouComunica" },
+            yourecruta: { your: 3000, bonus: 2000, percent: 40, name: "YouRecruta + YouComunica" },
+            pix5: { your: 3000, bonus: 1500, percent: 33, name: "Pix Mídia (5 licenças) + App" },
+            piximidia: { your: 3500, bonus: 1500, percent: 30, name: "iMídiaTV + iMídiaApp" },
+            combo: { your: 7000, bonus: 3500, percent: 33, name: "Combo Completo" }
+        };
+
+        function calculateSavings() {
+            const select = document.getElementById('productSelect');
+            const selected = select.value;
+            
+            if (!selected || !prices[selected]) {
+                // Reset values
+                document.getElementById('normalPrice').textContent = "R$ 0,00";
+                document.getElementById('yourPrice').textContent = "R$ 0,00";
+                document.getElementById('savings').textContent = "R$ 0,00";
+                document.getElementById('yearlySavings').textContent = "R$ 0,00";
+                document.getElementById('discountPercent').textContent = "0%";
+                
+                // Reset circle
+                const circle = document.getElementById('circleProgress');
+                circle.style.strokeDasharray = "0, 100";
+                return;
+            }
+            
+            const p = prices[selected];
+            
+            // Update values with animation
+            animateValue('yourPrice', p.your, 'R$ ');
+            animateValue('normalPrice', p.bonus, 'R$ ');
+            animateValue('savings', p.bonus, 'R$ ');
+            animateValue('yearlySavings', p.bonus * 12, 'R$ ');
+            
+            document.getElementById('discountPercent').textContent = p.percent + "%";
+            
+            // Update circle progress
+            const circle = document.getElementById('circleProgress');
+            circle.style.strokeDasharray = p.percent + ", 100";
+        }
+
+        function animateValue(id, value, prefix = '') {
+            const element = document.getElementById(id);
+            const formatted = prefix + value.toLocaleString('pt-BR') + ',00';
+            element.textContent = formatted;
+            
+            // Add flash effect
+            element.classList.add('text-green-600');
+            setTimeout(() => {
+                element.classList.remove('text-green-600');
+            }, 300);
+        }
+
+        // Highlight offer in form
+        function highlightOffer(radio) {
+            // Remove previous highlights
+            document.querySelectorAll('input[name="offer"]').forEach(r => {
+                r.closest('label').classList.remove('ring-2', 'ring-offset-2', 'ring-indigo-500');
+            });
+            
+            // Add highlight to selected
+            radio.closest('label').classList.add('ring-2', 'ring-offset-2', 'ring-indigo-500');
+        }
+
+        // Form submission
+        function handleSubmit(e) {
+            e.preventDefault();
+            const modal = document.getElementById('success-modal');
+            const content = document.getElementById('success-content');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeSuccessModal() {
+            const modal = document.getElementById('success-modal');
+            const content = document.getElementById('success-content');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
